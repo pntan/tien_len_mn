@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tiến Lên Miền Nam P2P</title>
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Toast thông báo nhanh -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Sảnh chờ -->
+    <section id="lobby-screen" class="screen active">
+      <div class="lobby-glow"></div>
+      <h1>Tiến Lên Miền Nam</h1>
+      <p class="subtitle">P2P không server • Bàn chơi Tết hiện đại</p>
+
+      <div class="card-panel">
+        <label for="player-name">Tên của bạn</label>
+        <input type="text" id="player-name" placeholder="VD: Tân, Minh, Hùng..." maxlength="15" />
+
+        <button id="btn-create-room" class="btn btn-primary">Tạo phòng (Host)</button>
+
+        <div class="divider"><span>hoặc vào phòng bạn bè</span></div>
+
+        <input type="text" id="room-code-input" placeholder="Nhập mã phòng..." />
+        <button id="btn-join-room" class="btn btn-secondary">Vào phòng</button>
+
+        <p id="lobby-status" class="status-text"></p>
+      </div>
+    </section>
+
+    <!-- Bàn chơi -->
+    <section id="game-screen" class="screen">
+      <header class="top-bar">
+        <div class="room-info">
+          <span>Phòng: <strong id="display-room-id">---</strong></span>
+          <button id="btn-copy-link" class="btn-small">Copy link</button>
+          <button id="btn-sound-toggle" class="btn-small" title="Bật/tắt âm thanh">🔊</button>
+        </div>
+        <div id="game-status-text" class="status-badge">Đang chờ người chơi...</div>
+      </header>
+
+      <div id="opponents-area" class="opponents-area"></div>
+
+      <main class="table-center">
+        <div id="center-pile" class="center-pile">
+          <span class="empty-hint">Chưa có bài trên bàn</span>
+        </div>
+        <div id="host-controls" class="host-controls hidden">
+          <button id="btn-start-game" class="btn btn-primary">Chia bài</button>
+        </div>
+      </main>
+
+      <footer class="player-area">
+        <div class="my-info">
+          <span id="my-name-label">Bạn</span>
+          <span id="my-score-label" class="score-badge">0 điểm</span>
+        </div>
+
+        <div id="my-hand" class="hand-container fan-hand"></div>
+
+        <div class="action-bar">
+          <button id="btn-pass" class="btn btn-secondary" disabled>Bỏ lượt</button>
+
+          <div class="sort-wrapper">
+            <button id="btn-sort" class="btn btn-outline" type="button">Xếp bài ▾</button>
+            <div id="sort-menu" class="sort-menu hidden" role="menu">
+              <button type="button" class="sort-option" data-sort="power-asc">Số: Nhỏ → Lớn</button>
+              <button type="button" class="sort-option" data-sort="power-desc">Số: Lớn → Nhỏ</button>
+              <button type="button" class="sort-option" data-sort="suit-asc">Chất: Nhỏ → Lớn</button>
+              <button type="button" class="sort-option" data-sort="suit-desc">Chất: Lớn → Nhỏ</button>
+              <button type="button" class="sort-option" data-sort="group">Gom đôi / Sám / Tứ</button>
+            </div>
+          </div>
+
+          <button id="btn-play" class="btn btn-primary" disabled>Đánh bài</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Modal kết thúc ván & bảng điểm -->
+    <div id="round-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <h2 id="modal-title">Kết thúc ván</h2>
+        <p id="modal-subtitle" class="modal-subtitle"></p>
+        <div id="scoreboard-list" class="scoreboard-list"></div>
+        <div class="modal-actions">
+          <button id="btn-modal-stop" class="btn btn-outline">Không (Rời phòng)</button>
+          <button id="btn-modal-continue" class="btn btn-primary hidden">Tiếp tục ván mới</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./assets/js/main.js"></script>
+</body>
+</html>
